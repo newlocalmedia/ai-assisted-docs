@@ -1,6 +1,6 @@
 # AI-Assisted Documentation Processes Applied to WordPress Security
 
-[![Validate Reusable Docs Workflow](https://github.com/dknauss/ai-assisted-docs/actions/workflows/validate-reusable-generate-docs.yml/badge.svg)](https://github.com/dknauss/ai-assisted-docs/actions/workflows/validate-reusable-generate-docs.yml) [![License](https://img.shields.io/github/license/dknauss/ai-assisted-docs)](LICENSE) [![Security Policy](https://img.shields.io/badge/security-policy-4c1)](SECURITY.md) [![AI Authorship](https://img.shields.io/badge/AI%20authorship-disclosed-8a63d2.svg)](docs/ai-authorship.md)
+[![Validate Reusable Docs Workflow](https://github.com/newlocalmedia/ai-assisted-docs/actions/workflows/validate-reusable-generate-docs.yml/badge.svg)](https://github.com/newlocalmedia/ai-assisted-docs/actions/workflows/validate-reusable-generate-docs.yml) [![License](https://img.shields.io/github/license/dknauss/ai-assisted-docs)](LICENSE) [![Security Policy](https://img.shields.io/badge/security-policy-4c1)](SECURITY.md) [![AI Authorship](https://img.shields.io/badge/AI%20authorship-disclosed-8a63d2.svg)](docs/ai-authorship.md)
 
 This repository contains a methodology, process documentation, and working scripts for AI-assisted technical writing and editorial review. It includes agent roles, skills, and Behavior-Driven Development (BDD) scenarios for researching, updating, verifying, aligning, and cross-referencing complex technical documents for different audiences and use cases. 
 
@@ -14,10 +14,10 @@ As a working system, `ai-assisted-docs` curates and maintains a series of techni
 
 | Document | Repository | Role |
 |---|---|---|
-| WordPress Operations Runbook | [wordpress-runbook-template](https://github.com/dknauss/wordpress-runbook-template) | Operational — "how to do it" |
-| WordPress Security Benchmark | [wp-security-benchmark](https://github.com/dknauss/wp-security-benchmark) | Audit checklist — "what to verify" |
-| WordPress Security Hardening Guide | [wp-security-hardening-guide](https://github.com/dknauss/wp-security-hardening-guide) | Advisory — "what to implement" |
-| WordPress Security Style Guide | [wp-security-style-guide](https://github.com/dknauss/wp-security-style-guide) | Editorial — "how to write about it" |
+| WordPress Operations Runbook | [wordpress-runbook-template](https://github.com/newlocalmedia/wordpress-runbook-template) | Operational — "how to do it" |
+| WordPress Security Benchmark | [wp-security-benchmark](https://github.com/newlocalmedia/wp-security-benchmark) | Audit checklist — "what to verify" |
+| WordPress Security Hardening Guide | [wp-security-hardening-guide](https://github.com/newlocalmedia/wp-security-hardening-guide) | Advisory — "what to implement" |
+| WordPress Security Style Guide | [wp-security-style-guide](https://github.com/newlocalmedia/wp-security-style-guide) | Editorial — "how to write about it" |
 
 ## Repository Layout
 
@@ -96,10 +96,10 @@ In the GitHub web UI:
 From a remote shell with GitHub CLI:
 
 ```bash
-gh workflow run generate-docs.yml --repo dknauss/wp-security-benchmark
-gh workflow run generate-docs.yml --repo dknauss/wp-security-hardening-guide
-gh workflow run generate-docs.yml --repo dknauss/wordpress-runbook-template
-gh workflow run generate-docs.yml --repo dknauss/wp-security-style-guide
+gh workflow run generate-docs.yml --repo newlocalmedia/wp-security-benchmark
+gh workflow run generate-docs.yml --repo newlocalmedia/wp-security-hardening-guide
+gh workflow run generate-docs.yml --repo newlocalmedia/wordpress-runbook-template
+gh workflow run generate-docs.yml --repo newlocalmedia/wp-security-style-guide
 ```
 
 To dispatch all four rebuilds with one command, use the helper script:

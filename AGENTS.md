@@ -7,7 +7,7 @@ Agent configuration for AI-assisted editorial work on the four-document WordPres
 - **Project type:** Technical documentation — security guidance for the WordPress ecosystem.
 - **Document set:** Four companion documents with distinct audiences, maintained across separate repositories and revised collaboratively by multiple frontier LLMs under human editorial direction.
 - **Goal:** Maintain technical accuracy, cross-document consistency, and stylistic coherence across all four documents while respecting each document's audience and purpose.
-- **Source of truth for style:** [WP-Security-Style-Guide.md](https://github.com/dknauss/wp-security-style-guide)
+- **Source of truth for style:** [WP-Security-Style-Guide.md](https://github.com/newlocalmedia/wp-security-style-guide)
 - **Source of truth for counts:** `docs/current-metrics.md` — document set facts, downstream repo count, phase status. Check before writing any volatile count.
 - **Scope note:** This AGENTS file governs the four-document WordPress security series. Associated repos or series tracked in `docs/current-metrics.md` (for example, the Performance series in `wp-perfopt-guide`) do not automatically inherit these agent roles unless explicitly added.
 
@@ -20,7 +20,7 @@ Agent configuration for AI-assisted editorial work on the four-document WordPres
 
 ## 2. Global Style and Voice Rules
 
-Derived from the [Style Guide](https://github.com/dknauss/wp-security-style-guide), sections 1-6. All agents must follow these rules regardless of which document they are working on.
+Derived from the [Style Guide](https://github.com/newlocalmedia/wp-security-style-guide), sections 1-6. All agents must follow these rules regardless of which document they are working on.
 
 ### Voice
 
@@ -251,10 +251,10 @@ When the human editor wants to regenerate published artifacts remotely without m
 
 - GitHub UI path: `Actions` -> `Generate PDF, Word & EPUB Documents` -> `Run workflow` on `main`.
 - GitHub CLI path:
-  - `gh workflow run generate-docs.yml --repo dknauss/wp-security-benchmark`
-  - `gh workflow run generate-docs.yml --repo dknauss/wp-security-hardening-guide`
-  - `gh workflow run generate-docs.yml --repo dknauss/wordpress-runbook-template`
-  - `gh workflow run generate-docs.yml --repo dknauss/wp-security-style-guide`
+  - `gh workflow run generate-docs.yml --repo newlocalmedia/wp-security-benchmark`
+  - `gh workflow run generate-docs.yml --repo newlocalmedia/wp-security-hardening-guide`
+  - `gh workflow run generate-docs.yml --repo newlocalmedia/wordpress-runbook-template`
+  - `gh workflow run generate-docs.yml --repo newlocalmedia/wp-security-style-guide`
 
 These remote rebuilds must continue to generate artifacts only from the single primary Markdown file in each canonical repo, with `DOCX` as the intermediary template layer for final `PDF` and `EPUB` outputs.
 

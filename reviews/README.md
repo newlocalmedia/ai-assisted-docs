@@ -73,7 +73,7 @@ Closed rounds are linted by `bash tools/ci/lint_review_archive.sh` so stale stat
 
 The documents under review live in their own repositories:
 
-- [wordpress-runbook-template](https://github.com/dknauss/wordpress-runbook-template)
-- [wp-security-benchmark](https://github.com/dknauss/wp-security-benchmark)
-- [wp-security-hardening-guide](https://github.com/dknauss/wp-security-hardening-guide)
-- [wp-security-style-guide](https://github.com/dknauss/wp-security-style-guide)
+- [wordpress-runbook-template](https://github.com/newlocalmedia/wordpress-runbook-template)
+- [wp-security-benchmark](https://github.com/newlocalmedia/wp-security-benchmark)
+- [wp-security-hardening-guide](https://github.com/newlocalmedia/wp-security-hardening-guide)
+- [wp-security-style-guide](https://github.com/newlocalmedia/wp-security-style-guide)
