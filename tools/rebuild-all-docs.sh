@@ -9,10 +9,10 @@
 set -euo pipefail
 
 REPOS=(
-  dknauss/wp-security-benchmark
-  dknauss/wp-security-hardening-guide
-  dknauss/wordpress-runbook-template
-  dknauss/wp-security-style-guide
+  newlocalmedia/wp-security-benchmark
+  newlocalmedia/wp-security-hardening-guide
+  newlocalmedia/wordpress-runbook-template
+  newlocalmedia/wp-security-style-guide
 )
 
 WAIT=false

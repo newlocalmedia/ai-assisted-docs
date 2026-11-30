@@ -155,10 +155,10 @@
 **Dispatch Commands:**
 - Remote dispatch via `tools/rebuild-all-docs.sh`:
   ```bash
-  gh workflow run generate-docs.yml --repo dknauss/wp-security-benchmark
-  gh workflow run generate-docs.yml --repo dknauss/wp-security-hardening-guide
-  gh workflow run generate-docs.yml --repo dknauss/wordpress-runbook-template
-  gh workflow run generate-docs.yml --repo dknauss/wp-security-style-guide
+  gh workflow run generate-docs.yml --repo newlocalmedia/wp-security-benchmark
+  gh workflow run generate-docs.yml --repo newlocalmedia/wp-security-hardening-guide
+  gh workflow run generate-docs.yml --repo newlocalmedia/wordpress-runbook-template
+  gh workflow run generate-docs.yml --repo newlocalmedia/wp-security-style-guide
   ```
 - All four workflows can be dispatched in parallel; concurrency guards prevent duplicate runs
 

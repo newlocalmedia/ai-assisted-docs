@@ -26,25 +26,25 @@ jobs:
       - name: Checkout wp-security-benchmark
         uses: actions/checkout@v6.0.2
         with:
-          repository: dknauss/wp-security-benchmark
+          repository: newlocalmedia/wp-security-benchmark
           path: wp-security-benchmark
 
       - name: Checkout wp-security-hardening-guide
         uses: actions/checkout@v6.0.2
         with:
-          repository: dknauss/wp-security-hardening-guide
+          repository: newlocalmedia/wp-security-hardening-guide
           path: wp-security-hardening-guide
 
       - name: Checkout wordpress-runbook-template
         uses: actions/checkout@v6.0.2
         with:
-          repository: dknauss/wordpress-runbook-template
+          repository: newlocalmedia/wordpress-runbook-template
           path: wordpress-runbook-template
 
       - name: Checkout wp-security-style-guide
         uses: actions/checkout@v6.0.2
         with:
-          repository: dknauss/wp-security-style-guide
+          repository: newlocalmedia/wp-security-style-guide
           path: wp-security-style-guide
 
       - name: Validate metrics synchronization

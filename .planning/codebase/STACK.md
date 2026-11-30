@@ -124,10 +124,10 @@
 - `WP-Security-Style-Guide.md` (693 lines)
 
 **Sibling Repositories:**
-- `dknauss/wp-security-benchmark`
-- `dknauss/wp-security-hardening-guide`
-- `dknauss/wordpress-runbook-template`
-- `dknauss/wp-security-style-guide`
+- `newlocalmedia/wp-security-benchmark`
+- `newlocalmedia/wp-security-hardening-guide`
+- `newlocalmedia/wordpress-runbook-template`
+- `newlocalmedia/wp-security-style-guide`
 
 All four repos checked out to validate cross-repo metrics synchronization.
 

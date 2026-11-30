@@ -7,7 +7,7 @@ Agent configuration for AI-assisted editorial work on the four-document WordPres
 - **Project type:** Technical documentation — security guidance for the WordPress ecosystem.
 - **Document set:** Four companion documents with distinct audiences, maintained across separate repositories and revised collaboratively by multiple frontier LLMs under human editorial direction.
 - **Goal:** Maintain technical accuracy, cross-document consistency, and stylistic coherence across all four documents while respecting each document's audience and purpose.
-- **Source of truth for style:** [WP-Security-Style-Guide.md](https://github.com/dknauss/wp-security-style-guide)
+- **Source of truth for style:** [WP-Security-Style-Guide.md](https://github.com/newlocalmedia/wp-security-style-guide)
 
 | Document | Repository | Audience | Purpose |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Agent configuration for AI-assisted editorial work on the four-document WordPres
 
 ## 2. Global Style and Voice Rules
 
-Derived from the [Style Guide](https://github.com/dknauss/wp-security-style-guide), sections 1-6. All agents must follow these rules regardless of which document they are working on.
+Derived from the [Style Guide](https://github.com/newlocalmedia/wp-security-style-guide), sections 1-6. All agents must follow these rules regardless of which document they are working on.
 
 ### Voice
 
