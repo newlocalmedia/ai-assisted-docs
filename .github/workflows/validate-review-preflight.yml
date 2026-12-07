@@ -72,10 +72,10 @@ jobs:
       - name: Clone sibling canonical repos
         run: |
           cd ..
-          git clone --depth=1 https://github.com/dknauss/wp-security-benchmark.git
-          git clone --depth=1 https://github.com/dknauss/wp-security-hardening-guide.git
-          git clone --depth=1 https://github.com/dknauss/wordpress-runbook-template.git
-          git clone --depth=1 https://github.com/dknauss/wp-security-style-guide.git
+          git clone --depth=1 https://github.com/newlocalmedia/wp-security-benchmark.git
+          git clone --depth=1 https://github.com/newlocalmedia/wp-security-hardening-guide.git
+          git clone --depth=1 https://github.com/newlocalmedia/wordpress-runbook-template.git
+          git clone --depth=1 https://github.com/newlocalmedia/wp-security-style-guide.git
 
       - name: Run editorial review preflight in strict sibling-repo mode
         run: REQUIRE_SIBLING_REPOS=1 bash tools/ci/review_preflight.sh

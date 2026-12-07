@@ -10,11 +10,11 @@ This review covers the current public `main` of `ai-assisted-docs` and its four 
 
 | Repository | Reviewed commit | Entry point |
 |---|---|---|
-| [ai-assisted-docs](https://github.com/dknauss/ai-assisted-docs) | `3b20749c4d93` | [README.md:1](https://github.com/dknauss/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/README.md#L1) |
-| [wordpress-runbook-template](https://github.com/dknauss/wordpress-runbook-template) | `77bbeaf45186` | [WP-Operations-Runbook.md:1](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L1) |
-| [wp-security-benchmark](https://github.com/dknauss/wp-security-benchmark) | `466baa467efc` | [WordPress-Security-Benchmark.md:1](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L1) |
-| [wp-security-hardening-guide](https://github.com/dknauss/wp-security-hardening-guide) | `dfeffeeae199` | [WordPress-Security-Hardening-Guide.md:1](https://github.com/dknauss/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L1) |
-| [wp-security-style-guide](https://github.com/dknauss/wp-security-style-guide) | `a92f9d440846` | [WP-Security-Style-Guide.md:1](https://github.com/dknauss/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L1) |
+| [ai-assisted-docs](https://github.com/newlocalmedia/ai-assisted-docs) | `3b20749c4d93` | [README.md:1](https://github.com/newlocalmedia/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/README.md#L1) |
+| [wordpress-runbook-template](https://github.com/newlocalmedia/wordpress-runbook-template) | `77bbeaf45186` | [WP-Operations-Runbook.md:1](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L1) |
+| [wp-security-benchmark](https://github.com/newlocalmedia/wp-security-benchmark) | `466baa467efc` | [WordPress-Security-Benchmark.md:1](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L1) |
+| [wp-security-hardening-guide](https://github.com/newlocalmedia/wp-security-hardening-guide) | `dfeffeeae199` | [WordPress-Security-Hardening-Guide.md:1](https://github.com/newlocalmedia/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L1) |
+| [wp-security-style-guide](https://github.com/newlocalmedia/wp-security-style-guide) | `a92f9d440846` | [WP-Security-Style-Guide.md:1](https://github.com/newlocalmedia/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L1) |
 
 All four primary documents and checked-in PDFs carry June 17, 2026 publication dates. Versions are Runbook 3.1.1, Benchmark 1.1.1, Hardening Guide 1.1.1, and Style Guide 1.2.1. The optional performance series is listed as a separate local onboarding effort and was outside this review.
 
@@ -24,26 +24,26 @@ High means a documented procedure can weaken authorization, leave an important p
 
 | Priority | Finding and consequence | First source anchor | Details |
 |---|---|---|---|
-| High | REST user-enumeration snippet replaces operation-specific authorization with `list_users`, including mutation handlers. Preserve core permissions and restrict reads separately. | [WP-Operations-Runbook.md:639](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L639) | RB-1 |
-| High | Full restore uses SQL/import while MySQL remains stopped; it also omits the separate uploads archive. Repair and rehearse the complete recovery sequence. | [WP-Operations-Runbook.md:2562](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2562), [WP-Operations-Runbook.md:2570](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2570) | RB-2, RB-3 |
-| High | Configuration mode 400 conflicts with the stated `www-data` FPM identity and deployment ownership. Choose permissions from the actual runtime UID/GID. | [WP-Operations-Runbook.md:200](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L200), [WP-Operations-Runbook.md:2603](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2603) | RB-4 |
-| High | UFW is enabled before SSH is allowed; the later example SSH port change lacks a matching firewall transition. Stage and verify access before activation. | [WP-Operations-Runbook.md:480](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L480) | RB-5 |
-| High | Incident containment relies on ten-minute maintenance mode; the alternative Nginx deny/allow order blocks the intended admin exception. Require durable, verified containment. | [WP-Operations-Runbook.md:2233](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2233) | RB-6 |
-| High | The selected Two Factor plugin has no built-in role-enforcement settings. Installation and user listing do not verify mandatory MFA. | [WP-Operations-Runbook.md:688](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L688) | RB-7 |
-| High | PHP audits read CLI settings rather than the effective serving SAPI/pool. An unhardened FPM runtime can pass. | [WordPress-Security-Benchmark.md:330](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L330) | BB-1 |
-| High | `xmlrpc_enabled` is described as complete endpoint disabling across the series. Its authenticated-method scope leaves unauthenticated methods available. | [WordPress-Security-Benchmark.md:872](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L872), [WordPress-Security-Hardening-Guide.md:220](https://github.com/dknauss/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L220), [WP-Security-Style-Guide.md:657](https://github.com/dknauss/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L657) | BB-2 / HS-02, same underlying issue |
-| High | Role provisioning with `add_role()` is overstated as protection against database tampering. Existing roles and assignments remain database-backed. | [WordPress-Security-Benchmark.md:1347](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L1347), [WordPress-Security-Hardening-Guide.md:339](https://github.com/dknauss/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L339) | BB-3 / HS-04, same underlying issue |
-| High | Upload PHP-denial sample omits Nginx regex-location ordering; SSH key-only sample omits alternative interactive authentication and effective-config verification. | [WordPress-Security-Benchmark.md:231](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L231), [WordPress-Security-Benchmark.md:2070](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L2070) | BB-4, BB-5 |
-| High | The Hardening Guide promises security backports to 3.7. Application-password descriptions imply per-credential permission scope that core does not provide. | [WordPress-Security-Hardening-Guide.md:52](https://github.com/dknauss/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L52), [WordPress-Security-Hardening-Guide.md:88](https://github.com/dknauss/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L88), [WP-Security-Style-Guide.md:411](https://github.com/dknauss/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L411) | HS-01, HS-03 |
-| High | AI guidance conflates display sanitization with safely executing generated code and overstates prompt-input sanitization. Make review, isolation, and deterministic authorization explicit alongside existing access controls. | [WordPress-Security-Hardening-Guide.md:553](https://github.com/dknauss/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L553) | HS-05 |
-| High | The reusable workflow loads a local action from the caller checkout; external callers without that action fail. The current four downstream workflows avoid this through a pinned remote action. | [.github/workflows/reusable-generate-docs.yml:53](https://github.com/dknauss/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/.github/workflows/reusable-generate-docs.yml#L53) | PP-1 |
-| High | All four contributor guides promise automatic rebuild, visual validation, and commits after merge; current generation is manual and uploads a bundle. Document the actual publication procedure. | [CONTRIBUTING.md:102](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/CONTRIBUTING.md#L102) | PP-2 |
-| Medium | Correct incomplete autoload, session, rate-limit, secret-storage, and configuration audits; repair offload-option and WebP examples. | [WP-Operations-Runbook.md:2419](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2419), [WordPress-Security-Benchmark.md:1963](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L1963) | RB-8–10, BB-6–8 |
-| Medium | Correct glossary SSRF and nonce boundaries, `open_basedir` profile, SOC 2 terminology, XML-RPC amplification history, and MFA secret-storage expectations. | [WP-Security-Style-Guide.md:613](https://github.com/dknauss/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L613), [WP-Security-Style-Guide.md:535](https://github.com/dknauss/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L535) | HS-06–11 |
-| Medium | Refresh the explicitly current supported-release examples and add a recorded 7.1 security/API delta review. | [WordPress-Security-Benchmark.md:18](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L18) | BB-9; follow-up scope below |
-| Medium | Fix skill metadata and installed references, empty review snapshots, and rebuild-wait failure reporting. Strengthen validation around those actual contracts. | [wp-docs-skills/security-researcher/SKILL.md:1](https://github.com/dknauss/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/wp-docs-skills/security-researcher/SKILL.md#L1) | PP-3–6 |
-| Medium | Repair the unreadable runbook PDF service-reference table and the glossary metric that counts unrelated headings. | [WP-Operations-Runbook.md:197](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L197), [docs/current-metrics.md:14](https://github.com/dknauss/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/docs/current-metrics.md#L14) | R-01, R-02 below |
-| Low | Restore glossary ordering/valid references, clarify internal communication workflow boundaries, and advertise the existing rebuild helper. | [WP-Security-Style-Guide.md:391](https://github.com/dknauss/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L391), [README.md:105](https://github.com/dknauss/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/README.md#L105) | HS-12–13, PP-7 |
+| High | REST user-enumeration snippet replaces operation-specific authorization with `list_users`, including mutation handlers. Preserve core permissions and restrict reads separately. | [WP-Operations-Runbook.md:639](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L639) | RB-1 |
+| High | Full restore uses SQL/import while MySQL remains stopped; it also omits the separate uploads archive. Repair and rehearse the complete recovery sequence. | [WP-Operations-Runbook.md:2562](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2562), [WP-Operations-Runbook.md:2570](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2570) | RB-2, RB-3 |
+| High | Configuration mode 400 conflicts with the stated `www-data` FPM identity and deployment ownership. Choose permissions from the actual runtime UID/GID. | [WP-Operations-Runbook.md:200](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L200), [WP-Operations-Runbook.md:2603](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2603) | RB-4 |
+| High | UFW is enabled before SSH is allowed; the later example SSH port change lacks a matching firewall transition. Stage and verify access before activation. | [WP-Operations-Runbook.md:480](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L480) | RB-5 |
+| High | Incident containment relies on ten-minute maintenance mode; the alternative Nginx deny/allow order blocks the intended admin exception. Require durable, verified containment. | [WP-Operations-Runbook.md:2233](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2233) | RB-6 |
+| High | The selected Two Factor plugin has no built-in role-enforcement settings. Installation and user listing do not verify mandatory MFA. | [WP-Operations-Runbook.md:688](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L688) | RB-7 |
+| High | PHP audits read CLI settings rather than the effective serving SAPI/pool. An unhardened FPM runtime can pass. | [WordPress-Security-Benchmark.md:330](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L330) | BB-1 |
+| High | `xmlrpc_enabled` is described as complete endpoint disabling across the series. Its authenticated-method scope leaves unauthenticated methods available. | [WordPress-Security-Benchmark.md:872](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L872), [WordPress-Security-Hardening-Guide.md:220](https://github.com/newlocalmedia/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L220), [WP-Security-Style-Guide.md:657](https://github.com/newlocalmedia/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L657) | BB-2 / HS-02, same underlying issue |
+| High | Role provisioning with `add_role()` is overstated as protection against database tampering. Existing roles and assignments remain database-backed. | [WordPress-Security-Benchmark.md:1347](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L1347), [WordPress-Security-Hardening-Guide.md:339](https://github.com/newlocalmedia/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L339) | BB-3 / HS-04, same underlying issue |
+| High | Upload PHP-denial sample omits Nginx regex-location ordering; SSH key-only sample omits alternative interactive authentication and effective-config verification. | [WordPress-Security-Benchmark.md:231](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L231), [WordPress-Security-Benchmark.md:2070](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L2070) | BB-4, BB-5 |
+| High | The Hardening Guide promises security backports to 3.7. Application-password descriptions imply per-credential permission scope that core does not provide. | [WordPress-Security-Hardening-Guide.md:52](https://github.com/newlocalmedia/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L52), [WordPress-Security-Hardening-Guide.md:88](https://github.com/newlocalmedia/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L88), [WP-Security-Style-Guide.md:411](https://github.com/newlocalmedia/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L411) | HS-01, HS-03 |
+| High | AI guidance conflates display sanitization with safely executing generated code and overstates prompt-input sanitization. Make review, isolation, and deterministic authorization explicit alongside existing access controls. | [WordPress-Security-Hardening-Guide.md:553](https://github.com/newlocalmedia/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L553) | HS-05 |
+| High | The reusable workflow loads a local action from the caller checkout; external callers without that action fail. The current four downstream workflows avoid this through a pinned remote action. | [.github/workflows/reusable-generate-docs.yml:53](https://github.com/newlocalmedia/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/.github/workflows/reusable-generate-docs.yml#L53) | PP-1 |
+| High | All four contributor guides promise automatic rebuild, visual validation, and commits after merge; current generation is manual and uploads a bundle. Document the actual publication procedure. | [CONTRIBUTING.md:102](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/CONTRIBUTING.md#L102) | PP-2 |
+| Medium | Correct incomplete autoload, session, rate-limit, secret-storage, and configuration audits; repair offload-option and WebP examples. | [WP-Operations-Runbook.md:2419](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2419), [WordPress-Security-Benchmark.md:1963](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L1963) | RB-8–10, BB-6–8 |
+| Medium | Correct glossary SSRF and nonce boundaries, `open_basedir` profile, SOC 2 terminology, XML-RPC amplification history, and MFA secret-storage expectations. | [WP-Security-Style-Guide.md:613](https://github.com/newlocalmedia/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L613), [WP-Security-Style-Guide.md:535](https://github.com/newlocalmedia/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L535) | HS-06–11 |
+| Medium | Refresh the explicitly current supported-release examples and add a recorded 7.1 security/API delta review. | [WordPress-Security-Benchmark.md:18](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L18) | BB-9; follow-up scope below |
+| Medium | Fix skill metadata and installed references, empty review snapshots, and rebuild-wait failure reporting. Strengthen validation around those actual contracts. | [wp-docs-skills/security-researcher/SKILL.md:1](https://github.com/newlocalmedia/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/wp-docs-skills/security-researcher/SKILL.md#L1) | PP-3–6 |
+| Medium | Repair the unreadable runbook PDF service-reference table and the glossary metric that counts unrelated headings. | [WP-Operations-Runbook.md:197](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L197), [docs/current-metrics.md:14](https://github.com/newlocalmedia/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/docs/current-metrics.md#L14) | R-01, R-02 below |
+| Low | Restore glossary ordering/valid references, clarify internal communication workflow boundaries, and advertise the existing rebuild helper. | [WP-Security-Style-Guide.md:391](https://github.com/newlocalmedia/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L391), [README.md:105](https://github.com/newlocalmedia/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/README.md#L105) | HS-12–13, PP-7 |
 
 The XML-RPC and roles-in-code findings arose in both technical assignments and are grouped here. These are corroborated same-model reviews, with primary-source verification; they are not independent multi-model consensus.
 
@@ -60,9 +60,9 @@ The XML-RPC and roles-in-code findings arose in both technical assignments and a
 | PDF visual inspection | Four selected pages inspected | Runbook physical pages 5/10 and Style physical pages 5/13. Runbook service table is visibly defective. This is a sample, not a complete PDF accessibility/layout audit. |
 | Local workflow lint | Not run: `actionlint` unavailable | Existing GitHub validation history supplies additional evidence; no fresh build or lint success is claimed. |
 
-Current shared-repository preflight and aggregate-metrics runs are successful at the reviewed commit: [preflight](https://github.com/dknauss/ai-assisted-docs/actions/runs/29280201514), [metrics](https://github.com/dknauss/ai-assisted-docs/actions/runs/29280201531). The shared reusable-workflow smoke test last succeeded June 17 at an earlier commit; its self-repository fixture does not cover the external caller defect.
+Current shared-repository preflight and aggregate-metrics runs are successful at the reviewed commit: [preflight](https://github.com/newlocalmedia/ai-assisted-docs/actions/runs/29280201514), [metrics](https://github.com/newlocalmedia/ai-assisted-docs/actions/runs/29280201531). The shared reusable-workflow smoke test last succeeded June 17 at an earlier commit; its self-repository fixture does not cover the external caller defect.
 
-The latest checked PDF-visual runs on September 14 used the reviewed `main` commits. [Benchmark](https://github.com/dknauss/wp-security-benchmark/actions/runs/34870931099) and [Hardening](https://github.com/dknauss/wp-security-hardening-guide/actions/runs/34870938067) succeeded. [Runbook](https://github.com/dknauss/wordpress-runbook-template/actions/runs/34870927408) failed on page 10, dHash 33 against a maximum 30. [Style](https://github.com/dknauss/wp-security-style-guide/actions/runs/34870934765) failed on page 5, dHash 25 against a maximum 20. The failing validation steps and their filtered logs were read. These are existing observed failures, not newly dispatched tests.
+The latest checked PDF-visual runs on September 14 used the reviewed `main` commits. [Benchmark](https://github.com/newlocalmedia/wp-security-benchmark/actions/runs/34870931099) and [Hardening](https://github.com/newlocalmedia/wp-security-hardening-guide/actions/runs/34870938067) succeeded. [Runbook](https://github.com/newlocalmedia/wordpress-runbook-template/actions/runs/34870927408) failed on page 10, dHash 33 against a maximum 30. [Style](https://github.com/newlocalmedia/wp-security-style-guide/actions/runs/34870934765) failed on page 5, dHash 25 against a maximum 20. The failing validation steps and their filtered logs were read. These are existing observed failures, not newly dispatched tests.
 
 The Style sample remains legible under Poppler. Its screenshot regression/baseline mismatch needs investigation before a baseline refresh. The root cause of either CI mismatch is unproven; the runbook defect below is confirmed separately by visual inspection.
 
@@ -70,7 +70,7 @@ The Style sample remains legible under Poppler. Its screenshot regression/baseli
 
 ### R-01 — Medium: Runbook service-reference table is unreadable in the published PDF
 
-**Location:** [WP-Operations-Runbook.md:197](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L197), §3.2; checked-in PDF physical page 10, printed page 9.
+**Location:** [WP-Operations-Runbook.md:197](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L197), §3.2; checked-in PDF physical page 10, printed page 9.
 
 The six-column table collides across Version/Port and Config Path/Log Path columns. Configuration and log paths overlap, and the MySQL row extends beyond the right margin. This undermines a reference intended for operators. The adjacent caching table renders legibly, so the finding is specific to the service table's layout.
 
@@ -80,7 +80,7 @@ Reformat the table into fewer columns or per-service blocks; support wrapping at
 
 ### R-02 — Medium: The glossary metric passes while counting unrelated headings
 
-**Location:** [docs/current-metrics.md:14](https://github.com/dknauss/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/docs/current-metrics.md#L14); the same definition propagates to the aggregate metric. Actual glossary: [WP-Security-Style-Guide.md:385](https://github.com/dknauss/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L385), §8.
+**Location:** [docs/current-metrics.md:14](https://github.com/newlocalmedia/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/docs/current-metrics.md#L14); the same definition propagates to the aggregate metric. Actual glossary: [WP-Security-Style-Guide.md:385](https://github.com/newlocalmedia/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L385), §8.
 
 There are **139 glossary entry labels**, while the canonical metrics report **143**. The verifier counts every line beginning with bold text throughout the document. Four unrelated labels at lines 689, 699, 707, and 732 inflate the total. Both the downstream and aggregate checks pass because they share this definition.
 
@@ -119,7 +119,7 @@ Applied the repository's `wordpress-security-doc-editor` and `wordpress-runbook-
 
 #### RB-1 — High: User-enumeration hardening replaces authorization for write operations
 
-Source anchor: [WP-Operations-Runbook.md:639](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L639)
+Source anchor: [WP-Operations-Runbook.md:639](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L639)
 
 - **Document/location:** Runbook §5.4, lines 639–650 (especially 642–643 and 649–650).
 - **Finding:** The loop changes every handler on the users collection and individual-user routes to authorize only `list_users`. Those routes also contain POST, PUT/PATCH, and DELETE handlers. The original per-operation checks are discarded. An account with a custom role that may list users but may not edit them can pass the new check and modify another user's email/password; the handler does not repeat the original `edit_user` check. This is a security regression in a security remediation example, particularly relevant because the document series recommends custom least-privilege roles.
@@ -128,7 +128,7 @@ Source anchor: [WP-Operations-Runbook.md:639](https://github.com/dknauss/wordpre
 
 #### RB-2 — High: Full restore attempts database operations while MySQL is stopped
 
-Source anchor: [WP-Operations-Runbook.md:2562](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2562)
+Source anchor: [WP-Operations-Runbook.md:2562](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2562)
 
 - **Document/location:** Runbook §11.2, line 2562; SQL/import at 2585–2597; first restart at 2658.
 - **Finding:** Step 1 stops MySQL. Step 3 then connects with `mysql` and imports through WP-CLI, while MySQL is not restarted until step 8. On the documented self-managed local database stack, both operations fail. This blocks the advertised full recovery procedure after the existing web root has already been moved aside.
@@ -137,7 +137,7 @@ Source anchor: [WP-Operations-Runbook.md:2562](https://github.com/dknauss/wordpr
 
 #### RB-3 — High: Full restore never restores the separate uploads backup
 
-Source anchor: [WP-Operations-Runbook.md:1482](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L1482)
+Source anchor: [WP-Operations-Runbook.md:1482](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L1482)
 
 - **Document/location:** Runbook §7.2, lines 1482–1492; §11.2, lines 2570–2580 and 2669–2670.
 - **Finding:** The backup script deliberately separates uploads into `uploads_TIMESTAMP.tar.gz` and excludes them from the WordPress files archive. Full restore extracts only `wordpress_TIMESTAMP.tar.gz` and imports the database. It never extracts the uploads archive. Readers following the intended archive split lose media availability after a clean-server restore, despite the final requirement to verify media loads.
@@ -146,7 +146,7 @@ Source anchor: [WP-Operations-Runbook.md:1482](https://github.com/dknauss/wordpr
 
 #### RB-4 — High: The permission reset removes PHP-FPM's access to configuration
 
-Source anchor: [WP-Operations-Runbook.md:2603](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2603)
+Source anchor: [WP-Operations-Runbook.md:2603](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2603)
 
 - **Document/location:** Runbook §3.2 line 200; §11.2 lines 2603–2608; Appendix A lines 2861, 2902, 2912. Companion Benchmark §6.1 lines 1431–1434 and §6.2 lines 1478–1483 also require a readability qualification.
 - **Finding:** The runbook's reference pool runs as `www-data`, while the reset/restore assigns the configuration to `wp_user` and sets mode 400. A distinct `www-data` process cannot read that file, even when it belongs to the file's group. Following the defaults can produce a PHP failure immediately after a restore or permission reset. Mode selection is described primarily in terms of write access, but read access is mandatory.
@@ -155,7 +155,7 @@ Source anchor: [WP-Operations-Runbook.md:2603](https://github.com/dknauss/wordpr
 
 #### RB-5 — High: Firewall procedure enables UFW before allowing SSH
 
-Source anchor: [WP-Operations-Runbook.md:480](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L480)
+Source anchor: [WP-Operations-Runbook.md:480](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L480)
 
 - **Document/location:** Runbook §5.1 lines 478–494; subsequent SSH port change at 509–510.
 - **Finding:** Line 480 enables the firewall before line 483 allows SSH, contradicting the immediately following instruction to do SSH first. On a fresh deny-incoming setup this can interrupt access before the operator reaches the allow command. The same procedure later switches SSH to the example port 2222, while UFW allows only port 22.
@@ -164,7 +164,7 @@ Source anchor: [WP-Operations-Runbook.md:480](https://github.com/dknauss/wordpre
 
 #### RB-6 — High: Breach containment relies on expiring application maintenance mode
 
-Source anchor: [WP-Operations-Runbook.md:2233](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2233)
+Source anchor: [WP-Operations-Runbook.md:2233](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2233)
 
 - **Document/location:** Runbook §10.3 lines 2231–2240.
 - **Finding:** The first containment option says `wp maintenance-mode activate` takes the site offline to prevent further exfiltration. WP-CLI delegates to WordPress upgrade maintenance mode, whose timestamp expires after ten minutes; it is not durable network isolation and cannot contain arbitrary malicious PHP or outbound traffic. The incident is estimated at 1–4 hours. The alternative Nginx example puts `deny all` before the admin allow rule, so its stated admin exception never matches.
@@ -173,7 +173,7 @@ Source anchor: [WP-Operations-Runbook.md:2233](https://github.com/dknauss/wordpr
 
 #### RB-7 — High: Standardized 2FA procedure instructs operators to use a nonexistent enforcement setting
 
-Source anchor: [WP-Operations-Runbook.md:688](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L688)
+Source anchor: [WP-Operations-Runbook.md:688](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L688)
 
 - **Document/location:** Runbook §5.5 lines 688–702; Benchmark §5.1 lines 1046, 1057–1060; Hardening Guide §8.1 lines 290–302.
 - **Finding:** The runbook tells operators to enforce 2FA for privileged roles in `two-factor` settings. The official plugin FAQ explicitly says there are no built-in role-enforcement settings. Its verification only establishes activation and user inventory; it does not establish enrollment or mandatory challenge behavior. Thus readers cannot complete the specified procedure and may mistake installation for enforcement.
@@ -182,7 +182,7 @@ Source anchor: [WP-Operations-Runbook.md:688](https://github.com/dknauss/wordpre
 
 #### BB-1 — High: PHP security audits measure CLI settings rather than the serving runtime
 
-Source anchor: [WordPress-Security-Benchmark.md:330](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L330)
+Source anchor: [WordPress-Security-Benchmark.md:330](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L330)
 
 - **Document/location:** Benchmark §2.1 line 330; §2.2 line 368; §2.3 line 416; §2.4 line 453; §2.5 line 490. Also Runbook outage triage line 2161.
 - **Finding:** Every PHP audit runs `php -i` (or `php -r`) and treats the result as the site's PHP setting. CLI can use a different PHP version, `php.ini`, and configuration from FPM/Apache; pool overrides also matter. A hardened CLI and unhardened serving runtime can therefore pass the benchmark, and outage triage can report the wrong memory limit.
@@ -191,7 +191,7 @@ Source anchor: [WordPress-Security-Benchmark.md:330](https://github.com/dknauss/
 
 #### BB-2 — High: `xmlrpc_enabled` is offered as full XML-RPC disablement
 
-Source anchor: [WordPress-Security-Benchmark.md:850](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L850)
+Source anchor: [WordPress-Security-Benchmark.md:850](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L850)
 
 - **Document/location:** Benchmark §4.4 lines 850–875; Runbook §5.4 lines 614–629; Hardening Guide line 220 and matrix line 614.
 - **Finding:** All three documents present `add_filter( 'xmlrpc_enabled', '__return_false' )` as an alternative to blocking the endpoint. WordPress documents that this disables only authenticated XML-RPC methods, not pingbacks or unauthenticated/custom methods. Turning off Discussion notifications for new posts does not remove those methods or necessarily change existing posts. The Benchmark's GET audit also misses the normal 405 response from an enabled endpoint, so its status interpretation is incomplete.
@@ -200,7 +200,7 @@ Source anchor: [WordPress-Security-Benchmark.md:850](https://github.com/dknauss/
 
 #### BB-3 — High: Roles-in-code control overstates resistance to database privilege tampering
 
-Source anchor: [WordPress-Security-Benchmark.md:1347](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L1347)
+Source anchor: [WordPress-Security-Benchmark.md:1347](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L1347)
 
 - **Document/location:** Benchmark §5.8 lines 1347–1378; Hardening Guide §8.5 line 339.
 - **Finding:** `add_role()` ordinarily persists definitions to the database and returns without changing an existing role. The example only adds `site_manager` if absent and removes one capability from `editor`. If a role already exists and has been given extra capabilities through database tampering, those capabilities remain. The prose says definitions are in code rather than the database and resistant to SQLi, but the demonstrated implementation does not enforce that boundary.
@@ -209,7 +209,7 @@ Source anchor: [WordPress-Security-Benchmark.md:1347](https://github.com/dknauss
 
 #### BB-4 — High: Upload PHP-denial sample omits location-order requirements
 
-Source anchor: [WordPress-Security-Benchmark.md:231](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L231)
+Source anchor: [WordPress-Security-Benchmark.md:231](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L231)
 
 - **Document/location:** Benchmark §1.4 lines 223–236.
 - **Finding:** The upload denial is a regex location. Appending it after an existing generic PHP regex handler can leave uploaded PHP executable: Nginx selects the first matching regex location. The grep audit establishes presence, not effective routing. A reader can implement the exact sample and still fail the security goal.
@@ -218,7 +218,7 @@ Source anchor: [WordPress-Security-Benchmark.md:231](https://github.com/dknauss/
 
 #### BB-5 — High: SSH key-only control does not close or audit interactive password authentication
 
-Source anchor: [WordPress-Security-Benchmark.md:2070](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L2070)
+Source anchor: [WordPress-Security-Benchmark.md:2070](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L2070)
 
 - **Document/location:** Benchmark §12.1 lines 2070–2093; Runbook §5.1 lines 505–507.
 - **Finding:** `PasswordAuthentication no` and `PubkeyAuthentication yes` alone do not establish key-only authentication if keyboard-interactive/PAM password authentication is enabled. The grep audit also misses effective Include/Match settings. The control can pass with an alternative password path still available.
@@ -229,7 +229,7 @@ Source anchor: [WordPress-Security-Benchmark.md:2070](https://github.com/dknauss
 
 #### RB-8 — Medium: Autoload diagnostics omit current WordPress values
 
-Source anchor: [WP-Operations-Runbook.md:2419](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2419)
+Source anchor: [WP-Operations-Runbook.md:2419](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L2419)
 
 - **Document/location:** Runbook §10.5 lines 2419–2421.
 - **Finding/consequence:** Both queries inspect only `autoload='yes'`. Since WordPress 6.6, the default autoload set also includes `on`, `auto-on`, and `auto`. These diagnostics undercount memory pressure and miss large offending options on the stated current-release target.
@@ -238,7 +238,7 @@ Source anchor: [WP-Operations-Runbook.md:2419](https://github.com/dknauss/wordpr
 
 #### RB-9 — Medium: Offload settings command stores a JSON string and replaces the entire option
 
-Source anchor: [WP-Operations-Runbook.md:1930](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L1930)
+Source anchor: [WP-Operations-Runbook.md:1930](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L1930)
 
 - **Document/location:** Runbook §9.1 lines 1930–1934.
 - **Finding/consequence:** `wp option update as3cf_settings '{...}'` defaults to plaintext, so the example stores a JSON string rather than decoding structured settings. Even adding `--format=json` would replace the complete option with only bucket/region, potentially losing existing plugin settings.
@@ -247,7 +247,7 @@ Source anchor: [WP-Operations-Runbook.md:1930](https://github.com/dknauss/wordpr
 
 #### RB-10 — Medium: Automatic WebP delivery has no file-existence fallback
 
-Source anchor: [WP-Operations-Runbook.md:1900](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L1900)
+Source anchor: [WP-Operations-Runbook.md:1900](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/WP-Operations-Runbook.md#L1900)
 
 - **Document/location:** Runbook §9.1 lines 1900–1906.
 - **Finding/consequence:** The comment promises to serve WebP only when a sidecar exists, but the condition checks only browser Accept. Any accepted request to an image without a corresponding `original.ext.webp` is rewritten to a missing file, causing broken images.
@@ -256,7 +256,7 @@ Source anchor: [WP-Operations-Runbook.md:1900](https://github.com/dknauss/wordpr
 
 #### BB-6 — Medium: REST rate-limit example misses the query-string API surface
 
-Source anchor: [WordPress-Security-Benchmark.md:293](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L293)
+Source anchor: [WordPress-Security-Benchmark.md:293](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L293)
 
 - **Document/location:** Benchmark §1.5 lines 259 and 293–296.
 - **Finding/consequence:** The claim covers all API entry points, but the REST rule matches only `/wp-json/`. WordPress also routes requests through `?rest_route=/...`, including installations with plain permalinks. Those requests reach the same API without matching the sample REST location.
@@ -265,7 +265,7 @@ Source anchor: [WordPress-Security-Benchmark.md:293](https://github.com/dknauss/
 
 #### BB-7 — Medium: Secret-storage audit prints the secrets it seeks to protect
 
-Source anchor: [WordPress-Security-Benchmark.md:1963](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L1963)
+Source anchor: [WordPress-Security-Benchmark.md:1963](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L1963)
 
 - **Document/location:** Benchmark §11.1 lines 1963–1964; §4.6 line 948.
 - **Finding/consequence:** The API-key audit prints matching source lines and entire `option_value` contents, while the salt audit prints all eight live secrets. In recorded terminals, CI, tickets, or AI-assisted audits this creates additional copies of credentials. It also conflicts with the user's explicit never-print-secrets operating rule.
@@ -274,7 +274,7 @@ Source anchor: [WordPress-Security-Benchmark.md:1963](https://github.com/dknauss
 
 #### BB-8 — Medium: Session-control audit and remediation cover only part of the requirement
 
-Source anchor: [WordPress-Security-Benchmark.md:1122](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L1122)
+Source anchor: [WordPress-Security-Benchmark.md:1122](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L1122)
 
 - **Document/location:** Benchmark §5.3 lines 1122, 1130–1148.
 - **Finding/consequence:** The description requires idle timeouts, minimized Remember Me, and session purging on role/capability changes; the audit merely finds an `auth_cookie_expiration` filter and the remediation only sets maximum lifetime. An installation can meet the sample and pass the stated audit while leaving the other explicit requirements unmet. Grep also cannot establish the filter is active or what duration it enforces.
@@ -283,7 +283,7 @@ Source anchor: [WordPress-Security-Benchmark.md:1122](https://github.com/dknauss
 
 #### BB-9 — Medium: Target technology calls an older branch the current supported release
 
-Source anchor: [WordPress-Security-Benchmark.md:18](https://github.com/dknauss/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L18)
+Source anchor: [WordPress-Security-Benchmark.md:18](https://github.com/newlocalmedia/wp-security-benchmark/blob/466baa467efcb133e79de4e9f1e948d75eaf8589/WordPress-Security-Benchmark.md#L18)
 
 - **Document/location:** Benchmark Target Technology line 18; Runbook site identity line 126 gives WordPress 7.0 as a current stable example.
 - **Finding/consequence:** The Benchmark labels WordPress 7.0 the current supported release series. On the audit date the official site had released 7.1.3 on October 6, 2026 and explicitly states that only the most recent version is actively supported; older branch security backports are a courtesy. The static example and release policy are therefore stale, potentially misleading readers about a supported production baseline.
@@ -319,7 +319,7 @@ Canonical file locations below are repository-relative, so recommendations targe
 
 #### HS-01 — High — Obsolete backport support floor creates false assurance
 
-Source anchor: [WordPress-Security-Hardening-Guide.md:52](https://github.com/dknauss/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L52)
+Source anchor: [WordPress-Security-Hardening-Guide.md:52](https://github.com/newlocalmedia/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L52)
 
 - **Document/location:** `wp-security-hardening-guide/WordPress-Security-Hardening-Guide.md`, §3.3 line 52 and §5 line 105.
 - **Finding/impact:** The guide promises security updates back to WordPress 3.7 and calls older branches supported. Updates for 3.7–4.0 ended on December 1, 2022. Only the latest release is officially supported; older fixes are courtesy backports. The wording can justify retaining a branch that no longer receives security updates.
@@ -328,7 +328,7 @@ Source anchor: [WordPress-Security-Hardening-Guide.md:52](https://github.com/dkn
 
 #### HS-02 — High — XML-RPC filter does not disable the whole endpoint
 
-Source anchor: [WordPress-Security-Hardening-Guide.md:220](https://github.com/dknauss/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L220)
+Source anchor: [WordPress-Security-Hardening-Guide.md:220](https://github.com/newlocalmedia/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L220)
 
 - **Document/location:** Hardening §7.2 line 220 and §15.6 classification matrix line 614; Style glossary `xmlrpc.php` line 657. Same claim appears in Benchmark §4.4 lines 872–875 and Runbook §5.4 lines 623–626.
 - **Finding/impact:** `xmlrpc_enabled = false` is presented as an alternative to a web-server endpoint block. It disables authenticated methods only. Pingbacks and other unauthenticated methods remain available. Readers selecting the mu-plugin option do not obtain the attack-surface reduction the documents promise.
@@ -337,7 +337,7 @@ Source anchor: [WordPress-Security-Hardening-Guide.md:220](https://github.com/dk
 
 #### HS-03 — High — Application passwords are not privilege-scoped by core
 
-Source anchor: [WordPress-Security-Hardening-Guide.md:88](https://github.com/dknauss/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L88)
+Source anchor: [WordPress-Security-Hardening-Guide.md:88](https://github.com/newlocalmedia/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L88)
 
 - **Document/location:** Hardening A07 line 88 and §7.5 line 268; Style glossary `Application password` line 411.
 - **Finding/impact:** All three descriptions call application passwords scoped credentials without specifying the scope. Core authenticates the owning user; it does not provide OAuth-style per-password capability or route scopes. Readers may give an integration an administrator's application password believing it has narrower authorization.
@@ -346,7 +346,7 @@ Source anchor: [WordPress-Security-Hardening-Guide.md:88](https://github.com/dkn
 
 #### HS-04 — High — Code-defined roles are not inherently independent of database tampering
 
-Source anchor: [WordPress-Security-Hardening-Guide.md:339](https://github.com/dknauss/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L339)
+Source anchor: [WordPress-Security-Hardening-Guide.md:339](https://github.com/newlocalmedia/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L339)
 
 - **Document/location:** Hardening §8.5 line 339; related Benchmark §5.8 lines 1347–1349.
 - **Finding/impact:** The guide claims defining roles in a mu-plugin rather than the database makes them resistant to SQL injection and privilege escalation. Normal `add_role()` stores roles in options, and returns early when a role already exists. Calling it on `init` does not by itself reassert a trusted definition after tampering. User-role assignments/capabilities also remain database-backed.
@@ -355,7 +355,7 @@ Source anchor: [WordPress-Security-Hardening-Guide.md:339](https://github.com/dk
 
 #### HS-05 — High — Prompt and code-execution guidance overstates sanitization
 
-Source anchor: [WordPress-Security-Hardening-Guide.md:553](https://github.com/dknauss/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L553)
+Source anchor: [WordPress-Security-Hardening-Guide.md:553](https://github.com/newlocalmedia/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L553)
 
 - **Document/location:** Hardening §14.3 lines 553–554.
 - **Finding/impact:** Input sanitization is said to prevent prompt injection, and sanitizing/escaping is presented as preparation for executing AI output as code. Valid natural-language content can carry instructions, including indirect instructions in retrieved material. HTML escaping is not an authorization boundary or a safe-code execution strategy.
@@ -364,7 +364,7 @@ Source anchor: [WordPress-Security-Hardening-Guide.md:553](https://github.com/dk
 
 #### HS-06 — Medium — Glossary overstates default SSRF protection
 
-Source anchor: [WP-Security-Style-Guide.md:613](https://github.com/dknauss/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L613)
+Source anchor: [WP-Security-Style-Guide.md:613](https://github.com/newlocalmedia/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L613)
 
 - **Document/location:** Style glossary `SSRF`, line 613; contrast Hardening A01 line 64.
 - **Finding/impact:** The glossary says core filters outbound HTTP requests to block loopback/private IPs and restrict ports. General HTTP API requests default `reject_unsafe_urls` to false. The safe wrappers opt in; the Hardening Guide correctly identifies them. The glossary can teach developers to use ordinary `wp_remote_get()` with attacker-controlled URLs without the required validation.
@@ -373,7 +373,7 @@ Source anchor: [WP-Security-Style-Guide.md:613](https://github.com/dknauss/wp-se
 
 #### HS-07 — Medium — Nonce definition implies authentication
 
-Source anchor: [WP-Security-Style-Guide.md:535](https://github.com/dknauss/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L535)
+Source anchor: [WP-Security-Style-Guide.md:535](https://github.com/newlocalmedia/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L535)
 
 - **Document/location:** Style glossary `Nonce`, line 535.
 - **Finding/impact:** A nonce is defined as verifying origin from a legitimate authenticated user. Nonces are request-intent/CSRF tokens, not authentication or authorization; guest nonces are also generated and default to the same user ID 0. The glossary omits the critical limitation even though it correctly explains replay/lifetime semantics.
@@ -382,7 +382,7 @@ Source anchor: [WP-Security-Style-Guide.md:535](https://github.com/dknauss/wp-se
 
 #### HS-08 — Medium — `open_basedir` classification contradicts the Benchmark
 
-Source anchor: [WP-Security-Style-Guide.md:555](https://github.com/dknauss/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L555)
+Source anchor: [WP-Security-Style-Guide.md:555](https://github.com/newlocalmedia/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L555)
 
 - **Document/location:** Style glossary `PHP security directives`, line 555; Hardening §6.3 line 163; Benchmark §2.4 line 440 and summary line 2344.
 - **Finding/impact:** The glossary says all three listed PHP directives are Level 1. Benchmark explicitly makes `open_basedir` Level 2. Hardening presents the same directive in an undifferentiated runtime-hardening list. The glossary becomes an incorrect normative shortcut to the control profile.
@@ -391,7 +391,7 @@ Source anchor: [WP-Security-Style-Guide.md:555](https://github.com/dknauss/wp-se
 
 #### HS-09 — Medium — SOC 2 certification example contradicts the glossary
 
-Source anchor: [WP-Security-Style-Guide.md:106](https://github.com/dknauss/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L106)
+Source anchor: [WP-Security-Style-Guide.md:106](https://github.com/newlocalmedia/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L106)
 
 - **Document/location:** Style §3.6 line 106; Hardening §13 lines 524 and 527; contrast Style glossary `SOC 2` line 605.
 - **Finding/impact:** The normative example identifies SOC 2 Type II as certification, while the glossary accurately identifies an attestation report. Hardening also groups SOC 2 and GDPR DPAs under certifications. Procurement readers can mistake a report's scoped examination for a general certificate.
@@ -400,7 +400,7 @@ Source anchor: [WP-Security-Style-Guide.md:106](https://github.com/dknauss/wp-se
 
 #### HS-10 — Medium — XML-RPC password amplification claim is outdated for current core
 
-Source anchor: [WP-Security-Style-Guide.md:657](https://github.com/dknauss/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L657)
+Source anchor: [WP-Security-Style-Guide.md:657](https://github.com/newlocalmedia/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L657)
 
 - **Document/location:** Style glossary `xmlrpc.php` line 657; Hardening §7.2 line 220; Benchmark §4.4 line 852.
 - **Finding/impact:** Style says `system.multicall` batches multiple login attempts, Benchmark says hundreds of password attempts per HTTP request, and Hardening repeats amplification as the current rationale. Current core stops authenticating further login attempts after the first failure on the request's server instance. XML-RPC can still have abuse risks, but the familiar historical amplification mechanism is overstated as current behavior.
@@ -409,7 +409,7 @@ Source anchor: [WP-Security-Style-Guide.md:657](https://github.com/dknauss/wp-se
 
 #### HS-11 — Medium — Recommended MFA implementation does not itself encrypt TOTP secrets
 
-Source anchor: [WordPress-Security-Hardening-Guide.md:292](https://github.com/dknauss/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L292)
+Source anchor: [WordPress-Security-Hardening-Guide.md:292](https://github.com/newlocalmedia/wp-security-hardening-guide/blob/dfeffeeae199d91ea9d82a8fe677b0383fb8e6bf/WordPress-Security-Hardening-Guide.md#L292)
 
 - **Document/location:** Hardening §8.1 lines 292 and 298; Runbook §5.5 recommends `two-factor`.
 - **Finding/impact:** The guide both standardizes `two-factor` and requires encrypted 2FA secrets in the database without describing the implementation. The recommended plugin's TOTP provider directly stores/reads the secret in user meta. Database volume encryption may satisfy an at-rest objective, but would not protect the secret from SQL reads or database exports; the wording does not distinguish these threat models.
@@ -418,7 +418,7 @@ Source anchor: [WordPress-Security-Hardening-Guide.md:292](https://github.com/dk
 
 #### HS-12 — Low — Glossary ordering and references violate explicit maintenance rules
 
-Source anchor: [WP-Security-Style-Guide.md:391](https://github.com/dknauss/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L391)
+Source anchor: [WP-Security-Style-Guide.md:391](https://github.com/newlocalmedia/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L391)
 
 - **Document/location:** Style §8 line 387 (alphabetical promise); examples lines 391–393, 449–453, 591–603; missing targets at lines 451 (`WordPress`) and 519 (`allowlist`).
 - **Finding/impact:** Current glossary has 139 entries but is not alphabetically ordered. Examples: Account takeover before Abilities API; Core-adjacent before Content Security Policy; SHA/SIEM before Session/Severity/Shadow; TOTP before TLS. Explicit cross-references to WordPress and allowlist have no glossary entries. This impairs lookup and fails the repo's declared acceptance criteria.
@@ -427,7 +427,7 @@ Source anchor: [WP-Security-Style-Guide.md:391](https://github.com/dknauss/wp-se
 
 #### HS-13 — Low — Operational routing policy remains in normative style chapter
 
-Source anchor: [WP-Security-Style-Guide.md:316](https://github.com/dknauss/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L316)
+Source anchor: [WP-Security-Style-Guide.md:316](https://github.com/newlocalmedia/wp-security-style-guide/blob/a92f9d440846cedb36437547a63888d300c60be7/WP-Security-Style-Guide.md#L316)
 
 - **Document/location:** Style §7.2 lines 316–326 and §7.6 line 369; separate workflow §9.
 - **Finding/impact:** §7.6 says writing standards are stable and who/when procedures live in §9, but §7.2 still mandates customer emails and assigns decisions to Development/Support/Marketing. Those organization-specific procedures are a mismatch for the broad ecosystem audience and contradict the stated boundary.
@@ -463,7 +463,7 @@ Reviewed the fresh `main` checkouts of `ai-assisted-docs` and the four canonical
 
 #### PP-1 — High: reusable generation fails for external callers without a copied local action
 
-Source anchor: [.github/workflows/reusable-generate-docs.yml:53](https://github.com/dknauss/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/.github/workflows/reusable-generate-docs.yml#L53)
+Source anchor: [.github/workflows/reusable-generate-docs.yml:53](https://github.com/newlocalmedia/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/.github/workflows/reusable-generate-docs.yml#L53)
 
 - **Location:** `ai-assisted-docs/.github/workflows/reusable-generate-docs.yml:53` (checkout at 49–50); README:5 presents the validator badge as the reusable pipeline's health signal.
 - **Finding:** The reusable workflow checks out the caller repository and then loads `./.github/actions/setup-docs-toolchain`. That action exists only in `ai-assisted-docs`; it is absent from all four canonical downstream checkouts. External callers without their own copy therefore fail at toolchain setup before document generation.
@@ -474,7 +474,7 @@ Source anchor: [.github/workflows/reusable-generate-docs.yml:53](https://github.
 
 #### PP-2 — High: all four contributor guides prescribe a publication flow that no longer exists
 
-Source anchor: [CONTRIBUTING.md:102](https://github.com/dknauss/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/CONTRIBUTING.md#L102)
+Source anchor: [CONTRIBUTING.md:102](https://github.com/newlocalmedia/wordpress-runbook-template/blob/77bbeaf4518671d03da90da25027e7c91a63a663/CONTRIBUTING.md#L102)
 
 - **Locations:** `wordpress-runbook-template/CONTRIBUTING.md:102–105`, `wp-security-benchmark/CONTRIBUTING.md:98–101`, `wp-security-hardening-guide/CONTRIBUTING.md:83–86`, `wp-security-style-guide/CONTRIBUTING.md:111–114`.
 - **Finding:** Each guide tells maintainers to merge to `main`, then confirm a phased Generate Docs workflow that performs artifact and PDF visual validation before publishing regenerated files back to `main`. All four current `generate-docs.yml` files instead have only `workflow_dispatch` (line 4), `contents: read` (line 12), one build job, artifact validation (96–97), and upload of `generated-docs-bundle` (99–110). They neither trigger on merge nor run PDF visual validation nor commit/push generated files.
@@ -485,7 +485,7 @@ Source anchor: [CONTRIBUTING.md:102](https://github.com/dknauss/wordpress-runboo
 
 #### PP-3 — Medium: the installable security research skill lacks required discovery metadata
 
-Source anchor: [wp-docs-skills/security-researcher/SKILL.md:1](https://github.com/dknauss/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/wp-docs-skills/security-researcher/SKILL.md#L1)
+Source anchor: [wp-docs-skills/security-researcher/SKILL.md:1](https://github.com/newlocalmedia/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/wp-docs-skills/security-researcher/SKILL.md#L1)
 
 - **Location:** `ai-assisted-docs/wp-docs-skills/security-researcher/SKILL.md:1`; `tools/ci/validate_skill_bundles.py:81–88`; install flow `tools/sync_wp_docs_skills.sh:12,24–28`.
 - **Finding:** Unlike the other two bundles, `security-researcher/SKILL.md` starts with a Markdown heading and has no YAML frontmatter with `name` and `description`. The project validator checks only bundle-file existence and referenced resource paths, so the install preflight accepts this invalid Codex skill.
@@ -496,7 +496,7 @@ Source anchor: [wp-docs-skills/security-researcher/SKILL.md:1](https://github.co
 
 #### PP-4 — Medium: installed bundles lose their canonical repository instruction reference
 
-Source anchor: [wp-docs-skills/security-researcher/references/canonical-sources.md:7](https://github.com/dknauss/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/wp-docs-skills/security-researcher/references/canonical-sources.md#L7)
+Source anchor: [wp-docs-skills/security-researcher/references/canonical-sources.md:7](https://github.com/newlocalmedia/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/wp-docs-skills/security-researcher/references/canonical-sources.md#L7)
 
 - **Locations:** `ai-assisted-docs/wp-docs-skills/security-researcher/references/canonical-sources.md:7`, `wordpress-security-doc-editor/references/canonical-sources.md:7`, `wordpress-runbook-ops/references/canonical-sources.md:8`; sync destinations at `tools/sync_wp_docs_skills.sh:7–10`.
 - **Finding:** Each canonical-sources file identifies `[AGENTS.md](../../../AGENTS.md)` as belonging to “this repository.” That path resolves correctly inside the source checkout, but resolves to `~/.codex/AGENTS.md` or `~/.agents/AGENTS.md` after the supported installation. The sync script copies skills and scenarios, not repository AGENTS.md. On a clean installation the reference is missing; if a global file exists it is a different instruction source.
@@ -507,7 +507,7 @@ Source anchor: [wp-docs-skills/security-researcher/references/canonical-sources.
 
 #### PP-5 — Medium: new-round metrics snapshots silently omit the canonical document table
 
-Source anchor: [tools/review/bootstrap_round.sh:55](https://github.com/dknauss/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/tools/review/bootstrap_round.sh#L55)
+Source anchor: [tools/review/bootstrap_round.sh:55](https://github.com/newlocalmedia/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/tools/review/bootstrap_round.sh#L55)
 
 - **Location:** `ai-assisted-docs/tools/review/bootstrap_round.sh:55`.
 - **Finding:** The extractor starts on `### Canonical Document Set`, but the source file now uses `### Canonical Security Document Set` at `docs/current-metrics.md:21`. No start match occurs, producing an empty Canonical Document Set section in every newly generated metrics snapshot.
@@ -518,7 +518,7 @@ Source anchor: [tools/review/bootstrap_round.sh:55](https://github.com/dknauss/a
 
 #### PP-6 — Medium: rebuild `--wait` does not propagate failed workflow conclusions
 
-Source anchor: [tools/rebuild-all-docs.sh:39](https://github.com/dknauss/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/tools/rebuild-all-docs.sh#L39)
+Source anchor: [tools/rebuild-all-docs.sh:39](https://github.com/newlocalmedia/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/tools/rebuild-all-docs.sh#L39)
 
 - **Location:** `ai-assisted-docs/tools/rebuild-all-docs.sh:39–40`.
 - **Finding:** The helper uses `gh run watch` without `--exit-status`, so waiting for a failed workflow does not make the command exit nonzero. Its `set -euo pipefail` cannot detect the failed GitHub conclusion, and the helper can complete successfully after build failures. It also watches the newest unfiltered workflow run rather than a run positively correlated to its own dispatch.
@@ -529,7 +529,7 @@ Source anchor: [tools/rebuild-all-docs.sh:39](https://github.com/dknauss/ai-assi
 
 #### PP-7 — Low: README incorrectly states that all-four rebuild orchestration is unavailable
 
-Source anchor: [README.md:105](https://github.com/dknauss/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/README.md#L105)
+Source anchor: [README.md:105](https://github.com/newlocalmedia/ai-assisted-docs/blob/3b20749c4d93bae8a39f6be5cc7d7219ab46a458/README.md#L105)
 
 - **Location:** `ai-assisted-docs/README.md:105`.
 - **Finding:** README says the repository provides no single command to trigger all four rebuilds and links that work to the backlog. `tools/rebuild-all-docs.sh:11–25` already dispatches all four and exposes optional `--wait`. The linked current ROADMAP does not contain the asserted orchestration backlog item.

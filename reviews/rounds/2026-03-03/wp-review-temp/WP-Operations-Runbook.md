@@ -537,7 +537,7 @@ Block at the web server level (preferred). See Section 5.4 for details.
 
 **Restrict REST API Access (Optional):**
 
-See Section 5.4 for REST API management and the [WordPress Security Hardening Guide §7.5](https://github.com/dknauss/wp-security-hardening-guide) for comprehensive REST API security guidance.
+See Section 5.4 for REST API management and the [WordPress Security Hardening Guide §7.5](https://github.com/newlocalmedia/wp-security-hardening-guide) for comprehensive REST API security guidance.
 
 ### 5.3 HTTP Security Headers
 
@@ -576,7 +576,7 @@ curl -I https://[CUSTOMIZE: example.com] | grep -i "X-\|Strict\|Content-Security
 
 ### 5.4 REST API and XML-RPC Management
 
-> **NOTE:** For comprehensive REST API security guidance (authentication methods, permission callbacks, CORS, data validation), see the [WordPress Security Hardening Guide §7.5](https://github.com/dknauss/wp-security-hardening-guide). For prescriptive benchmarks on rate limiting and unauthenticated access, see [WordPress Security Benchmark §1.5 and §5.6](https://github.com/dknauss/wp-security-benchmark).
+> **NOTE:** For comprehensive REST API security guidance (authentication methods, permission callbacks, CORS, data validation), see the [WordPress Security Hardening Guide §7.5](https://github.com/newlocalmedia/wp-security-hardening-guide). For prescriptive benchmarks on rate limiting and unauthenticated access, see [WordPress Security Benchmark §1.5 and §5.6](https://github.com/newlocalmedia/wp-security-benchmark).
 
 **Disable XML-RPC (recommended):**
 
@@ -1041,7 +1041,7 @@ location = /wp-cron.php {
 }
 ```
 
-> **NOTE:** Do not use `curl` to hit `wp-cron.php` over HTTP as the system cron replacement. The `wp-cron.php` endpoint should be blocked to prevent resource exhaustion attacks. Use WP-CLI directly instead. See [WordPress Security Benchmark §4.7](https://github.com/dknauss/wp-security-benchmark) for the full rationale.
+> **NOTE:** Do not use `curl` to hit `wp-cron.php` over HTTP as the system cron replacement. The `wp-cron.php` endpoint should be blocked to prevent resource exhaustion attacks. Use WP-CLI directly instead. See [WordPress Security Benchmark §4.7](https://github.com/newlocalmedia/wp-security-benchmark) for the full rationale.
 
 ### 6.7 Transactional Email Management
 
@@ -2949,9 +2949,9 @@ ESCALATION PATH:
 ## Related Documents
 
 **Companion Security Documents:**
--   **[WordPress Security Benchmark](https://github.com/dknauss/wp-security-benchmark)** — Prescriptive configuration controls (Level 1/Level 2) for the full WordPress stack: web server, PHP, database, core, authentication, file system, logging, supply chain, AI, server access, and multisite. This runbook's hardening procedures implement many of the Benchmark's recommendations.
--   **[WordPress Security Architecture and Hardening Guide](https://github.com/dknauss/wp-security-hardening-guide)** — Enterprise-focused security architecture covering threat landscape, OWASP Top 10 mapping, server hardening, REST API security, authentication, supply chain, incident response, and AI security.
--   **[WordPress Security Style Guide](https://github.com/dknauss/wp-security-style-guide)** — Principles, terminology, and formatting conventions for writing about WordPress security.
+-   **[WordPress Security Benchmark](https://github.com/newlocalmedia/wp-security-benchmark)** — Prescriptive configuration controls (Level 1/Level 2) for the full WordPress stack: web server, PHP, database, core, authentication, file system, logging, supply chain, AI, server access, and multisite. This runbook's hardening procedures implement many of the Benchmark's recommendations.
+-   **[WordPress Security Architecture and Hardening Guide](https://github.com/newlocalmedia/wp-security-hardening-guide)** — Enterprise-focused security architecture covering threat landscape, OWASP Top 10 mapping, server hardening, REST API security, authentication, supply chain, incident response, and AI security.
+-   **[WordPress Security Style Guide](https://github.com/newlocalmedia/wp-security-style-guide)** — Principles, terminology, and formatting conventions for writing about WordPress security.
 -   **[WordPress Security White Paper](https://wordpress.org/about/security/)** — The official upstream document describing WordPress core security architecture, maintained at WordPress.org.
 -   **[WordPress Advanced Administration: Security](https://developer.wordpress.org/advanced-administration/security/)** — The official WordPress documentation for security hardening, brute-force protection, HTTPS, backups, monitoring, and multi-factor authentication.
 
