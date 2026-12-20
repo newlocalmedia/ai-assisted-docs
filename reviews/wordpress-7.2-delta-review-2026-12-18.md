@@ -142,7 +142,7 @@ The [7.1 media dev note](https://make.wordpress.org/core/2026/07/22/client-side-
 
 ## Proposed changes for approval
 
-**Disposition (2026-12-20):** the human editor approved all 27 rows, then the three follow-ups below, and all are **applied**, on the `docs/wp-7.2-updates` branch of each document repository. Row 2 was answered yes, so row 16 follows it, and the Benchmark README’s requirements table was updated to match. Row 7 was settled by replacing 5.6’s example with a pointer to the plugin in 5.4. Line numbers below refer to the documents before these edits. The PDF, DOCX, and EPUB files have not been regenerated yet.
+**Disposition (2026-12-20):** the human editor approved all 27 rows, then the three follow-ups below, and all are **applied** and merged in the document repositories. Row 2 was answered yes, so row 16 follows it, and the Benchmark README’s requirements table was updated to match. Row 7 was settled by replacing 5.6’s example with a pointer to the plugin in 5.4. Line numbers below refer to the documents before these edits. The PDF, DOCX, and EPUB files were regenerated from the merged documents the same day. This round is closed.
 
 **Added after the post-implementation check, approved and applied 2026-12-20:**
 
