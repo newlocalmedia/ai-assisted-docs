@@ -142,6 +142,14 @@ The [7.1 media dev note](https://make.wordpress.org/core/2026/07/22/client-side-
 
 ## Proposed changes for approval
 
+**Disposition (2026-12-20):** the human editor approved all 27 rows, then the three follow-ups below, and all are **applied**, on the `docs/wp-7.2-updates` branch of each document repository. Row 2 was answered yes, so row 16 follows it, and the Benchmark README’s requirements table was updated to match. Row 7 was settled by replacing 5.6’s example with a pointer to the plugin in 5.4. Line numbers below refer to the documents before these edits. The PDF, DOCX, and EPUB files have not been regenerated yet.
+
+**Added after the post-implementation check, approved and applied 2026-12-20:**
+
+- **28, Benchmark 5.4 Remediation.** Row 27 offers a web-server rule for `/random/author/` as one fix, but `/?author_name=<slug>&random` confirms an author slug in the same way and a path rule does not match it. Replace the sentence row 27 added with: “On WordPress 7.2 and later, also turn off random-post redirects with `add_filter( 'wp_enable_random_content_redirect', '__return_false' );` and flush rewrite rules. A web-server rule for `/author/` matches neither `/random/author/<slug>/` nor `/?author_name=<slug>&random`.”
+- **29, Benchmark MySQL log reference.** Point the Log Destinations link at the 8.4 manual (`https://dev.mysql.com/doc/refman/8.4/en/log-destinations.html`), to match row 2.
+- **30, Benchmark README, PHP row.** “8.4 after staging validation” → “Newer versions after staging validation”, to match row 3.
+
 Nothing below has been applied. Each row gives the location and the smallest wording that fixes the problem. Rows 1–17 come from this review. Rows 18–26, and the changes marked “Audit” inside rows 5, 7, 9, 14, 16, and 17, come from the scoped cross-document audit run under the SOP’s Default mode on 2026-12-18. Row 27 and several corrections to this review and its rows come from a Codex fact-check on 2026-12-20, each checked against the source before it was applied. Line numbers are for the documents’ current `main`.
 
 | # | Document | Location | Proposed change | Basis |
@@ -174,14 +182,13 @@ Nothing below has been applied. Each row gives the location and the smallest wor
 | 26 | Runbook | PHP placeholder (line 127) | “test 8.4 in staging first” → “test newer PHP versions in staging first” | Audit; PHP 8.6 dev note |
 | 27 | Benchmark | 5.4 Remediation (line 1292) and Audit | After “Block author archive enumeration at the web server level or with a plugin.” add: “On WordPress 7.2 and later, include `/random/author/`, which a rule for `/author/` does not match, or turn the route off with `add_filter( 'wp_enable_random_content_redirect', '__return_false' );` and flush rewrite rules.” In the Audit, add a check that `curl -sI https://example.com/random/author/<known-author-slug>/` does not return a 302 | Codex; lab pass |
 
-**Optional, for the human editor’s decision:**
+**Optional, left out of this round (2026-12-20):**
 
 - A sentence in the Hardening Guide’s outbound-request or REST section on the media endpoint’s server-side URL fetch (see “Missed by the 7.1 review”).
 - A mention of `rest_allowed_cors_methods` beside the existing REST exposure guidance.
 - `core/users-query` added to Benchmark 5.9’s rationale.
 - Hardening Guide §5.1 (line 111): after “enabled by default since 3.7” add “(not on a site run from a version-control checkout)”.
 - A Style Guide glossary entry for client-side media processing, which the Benchmark, Hardening Guide, and Runbook all mention.
-- Benchmark reference at line 737: the MySQL log link points at the 8.0 manual. If row 2 raises the floor to 8.4, point it at the 8.4 manual after checking the page exists.
 
 **Open questions from the audit, no wording proposed:**
 
@@ -204,7 +211,7 @@ Nothing below has been applied. Each row gives the location and the smallest wor
 | `core/content-query`, Subscriber | Published posts only. `draft` requested: 403. `private` requested: 200 with no items (the private post belongs to another user) |
 | Password-protected post | Subscriber: rendered content empty, `protected` true, no raw fields. Author of the post: raw and rendered content |
 | `core/settings-get` and `core/get-environment-info`, Subscriber | 403 |
-| `/random/author/<slug>/`, logged out (2026-12-20) | Author with a published post: 302 to the post. Unknown slug: 404. `/?author=1&random` also redirects to the post. With the Keel Defaults plugin active, which blocks author archives, all return 404 |
+| `/random/author/<slug>/`, logged out (2026-12-20) | Author with a published post: 302 to the post. Unknown slug: 404. `/?author=1&random` and `/?author_name=<slug>&random` also redirect to the post, and return 404 for an unknown author. With the Keel Defaults plugin active, which blocks author archives, all return 404 |
 
 Lifecycle filters, against a test ability that declares only `required_capabilities` (`manage_options`), run as the Subscriber:
 

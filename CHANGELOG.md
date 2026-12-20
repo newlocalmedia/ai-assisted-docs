@@ -2,7 +2,7 @@
 All notable changes to this project will be documented in this file.
 
 Unreleased
-- Research: added `reviews/wordpress-7.2-delta-review-2026-12-18.md` (security-relevant 7.2 changes checked against 7.2 core code, the two items left open by the 7.1 review settled, one item the 7.1 review missed, and 27 proposed document changes awaiting approval; checked by a cross-document audit and a Codex fact-check).
+- Research: added `reviews/wordpress-7.2-delta-review-2026-12-18.md` (security-relevant 7.2 changes checked against 7.2 core code, the two items left open by the 7.1 review settled, one item the 7.1 review missed, and 30 document changes, all approved and applied on 2026-12-20; checked by a cross-document audit and a Codex fact-check).
 - Research: added a code-verification section to `reviews/wordpress-7.1-delta-review-2026-10-07.md` (Abilities API behavior checked against WordPress 7.1.3, the WP-CLI `wp ability` command, and MCP Adapter 0.7.0); one dev-note-derived claim corrected in the Benchmark and Hardening Guide.
 - Editorial review: Recorded the 2026-10-07 review and verification round in `reviews/rounds/2026-10-07/` (Codex review, Claude verification, corrected synthesis with a disposition ledger). Corrections were applied across all four canonical document repositories; all ledger items are settled and the round is complete, submitted by pull request.
 - Research: added `reviews/wordpress-7.1-delta-review-2026-10-07.md` (current releases, 7.2 schedule, and security-relevant 7.1 changes).
